@@ -1,67 +1,24 @@
-
 import { Link } from "react-router-dom";
-import { Mail, Phone, MapPin } from "lucide-react";
-import { useLanguage } from "@/contexts/LanguageContext";
+import Logo from "./Logo";
 
 export default function Footer() {
-  const { t } = useLanguage();
-  
   return (
-    <footer className="bg-gray-50 dark:bg-gray-900">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-8">
-          <div className="space-y-3">
-            <h3 className="text-xl font-bold text-pp-purple">Path Pilot</h3>
-            <p className="text-gray-600 dark:text-gray-400">
-              {t("helpingEveryIndian")}
-            </p>
-            <div className="flex space-x-4">
-              {/* Social media icons would go here */}
-            </div>
-          </div>
-          <div>
-            <h4 className="font-semibold text-lg mb-4 text-gray-900 dark:text-white">{t("quickLinks")}</h4>
-            <ul className="space-y-2">
-              <li><Link to="/" className="text-gray-600 dark:text-gray-400 hover:text-pp-purple dark:hover:text-pp-bright-purple">{t("aboutUs")}</Link></li>
-              <li><Link to="/quiz" className="text-gray-600 dark:text-gray-400 hover:text-pp-purple dark:hover:text-pp-bright-purple">{t("careerQuiz")}</Link></li>
-              <li><Link to="/library" className="text-gray-600 dark:text-gray-400 hover:text-pp-purple dark:hover:text-pp-bright-purple">{t("careerLibrary")}</Link></li>
-              <li><Link to="/mentors" className="text-gray-600 dark:text-gray-400 hover:text-pp-purple dark:hover:text-pp-bright-purple">{t("findMentors")}</Link></li>
-              <li><Link to="/parent-zone" className="text-gray-600 dark:text-gray-400 hover:text-pp-purple dark:hover:text-pp-bright-purple">{t("parentZone")}</Link></li>
-            </ul>
-          </div>
-          <div>
-            <h4 className="font-semibold text-lg mb-4 text-gray-900 dark:text-white">{t("resources")}</h4>
-            <ul className="space-y-2">
-              <li><Link to="/blog" className="text-gray-600 dark:text-gray-400 hover:text-pp-purple dark:hover:text-pp-bright-purple">{t("blog")}</Link></li>
-              <li><Link to="/faq" className="text-gray-600 dark:text-gray-400 hover:text-pp-purple dark:hover:text-pp-bright-purple">{t("faqs")}</Link></li>
-              <li><Link to="/success-stories" className="text-gray-600 dark:text-gray-400 hover:text-pp-purple dark:hover:text-pp-bright-purple">{t("successStories")}</Link></li>
-              <li><Link to="/trends" className="text-gray-600 dark:text-gray-400 hover:text-pp-purple dark:hover:text-pp-bright-purple">{t("trends")}</Link></li>
-            </ul>
-          </div>
-          <div>
-            <h4 className="font-semibold text-lg mb-4 text-gray-900 dark:text-white">{t("contactUs")}</h4>
-            <address className="not-italic">
-              <div className="flex items-center space-x-2 mb-2 text-gray-600 dark:text-gray-400">
-                <MapPin size={18} />
-                <span>Jabalpur – 482001, Madhya Pradesh 🇮🇳</span>
-              </div>
-              <div className="flex items-center space-x-2 mb-2 text-gray-600 dark:text-gray-400">
-                <Phone size={18} />
-                <span>+91 9301773547</span>
-              </div>
-              <div className="flex items-center space-x-2 mb-2 text-gray-600 dark:text-gray-400">
-                <Mail size={18} />
-                <span>career@pathpilot.in</span>
-              </div>
-            </address>
-          </div>
+    <footer className="mt-24 bg-tar pb-10 text-white">
+      {/* The road's centre line */}
+      <div aria-hidden="true" className="h-14 bg-[repeating-linear-gradient(90deg,#fff_0_44px,transparent_44px_88px)] bg-[length:100%_5px] bg-center bg-no-repeat" />
+      <div className="wrap grid gap-8 pt-4 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div>
+          <p className="flex items-center gap-2 text-xl font-extrabold"><Logo />PathPilot</p>
+          <p className="mt-3 max-w-sm text-[#d3dbd8]">Exam rules, fees and seats change every year. Before you decide anything, check the official website of the exam or college.</p>
         </div>
-        <div className="mt-8 pt-6 border-t border-gray-200 dark:border-gray-700">
-          <p className="text-center text-gray-500 dark:text-gray-400">
-            © {new Date().getFullYear()} Path Pilot. All rights reserved.
-          </p>
-        </div>
+        <ul className="space-y-1 font-semibold">
+          {[["/quiz", "Take the quiz"], ["/careers", "All careers"], ["/plan", "My plan"]].map(([to, n]) => <li key={to}><Link className="inline-block py-1 hover:text-stone" to={to}>{n}</Link></li>)}
+        </ul>
+        <ul className="space-y-1 font-semibold">
+          {[["/parents", "For parents"], ["/ask", "Ask a person"], ["/chat", "Ask the AI"]].map(([to, n]) => <li key={to}><Link className="inline-block py-1 hover:text-stone" to={to}>{n}</Link></li>)}
+        </ul>
       </div>
+      <p className="wrap mt-10 text-[0.95rem] text-[#d3dbd8]">Made by <a className="font-bold text-white underline underline-offset-4 hover:text-stone" href="https://akash-portfolio-ashy.vercel.app/">Akash Lakhwan</a>. The code is on <a className="font-bold text-white underline underline-offset-4 hover:text-stone" href="https://github.com/SUPREME-AKASH-DEVELOPER/PathPilot">GitHub</a>.</p>
     </footer>
   );
 }

@@ -1,54 +1,51 @@
+import { useEffect } from "react";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import { SITE, metaFor } from "@/lib/meta";
+import Home from "@/pages/Home";
+import Quiz from "@/pages/Quiz";
+import Careers from "@/pages/Careers";
+import CareerPage from "@/pages/CareerPage";
+import Parents from "@/pages/Parents";
+import Ask from "@/pages/Ask";
+import Chat from "@/pages/Chat";
+import MyPlan from "@/pages/MyPlan";
+import NotFound from "@/pages/NotFound";
 
-import { useState } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import Index from '@/pages/Index';
-import LoginPage from '@/pages/LoginPage';
-import SignUpPage from '@/pages/SignUpPage';
-import ProfilePage from '@/pages/ProfilePage';
-import QuizPage from '@/pages/QuizPage';
-import GeminiChatPage from '@/pages/GeminiChatPage';
-import LibraryPage from '@/pages/LibraryPage';
-import CareersPage from '@/pages/CareersPage';
-import ParentZonePage from '@/pages/ParentZonePage';
-import MentorsPage from '@/pages/MentorsPage';
-import MentorDetailPage from '@/pages/MentorDetailPage';
-import NotFound from '@/pages/NotFound';
-import { ThemeProvider } from '@/contexts/ThemeContext';
-import { LanguageProvider } from '@/contexts/LanguageContext';
-import { AuthProvider } from '@/contexts/AuthContext';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { Toaster } from '@/components/ui/toaster';
-
-function App() {
-  const [queryClient] = useState(() => new QueryClient());
+export default function App() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    const { title, description } = metaFor(pathname);
+    document.title = title;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", description);
+    document.querySelector('link[rel="canonical"]')?.setAttribute("href", SITE + pathname);
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [pathname]);
 
   return (
-    <QueryClientProvider client={queryClient}>
-      <ThemeProvider>
-        <LanguageProvider>
-          <Router>
-            <AuthProvider>
-              <Routes>
-                <Route path="/" element={<Index />} />
-                <Route path="/login" element={<LoginPage />} />
-                <Route path="/signup" element={<SignUpPage />} />
-                <Route path="/profile" element={<ProfilePage />} />
-                <Route path="/quiz" element={<QuizPage />} />
-                <Route path="/chat" element={<GeminiChatPage />} />
-                <Route path="/library" element={<LibraryPage />} />
-                <Route path="/careers" element={<CareersPage />} />
-                <Route path="/parent" element={<ParentZonePage />} />
-                <Route path="/mentors" element={<MentorsPage />} />
-                <Route path="/mentors/:mentorId" element={<MentorDetailPage />} />
-                <Route path="*" element={<NotFound />} />
-              </Routes>
-              <Toaster />
-            </AuthProvider>
-          </Router>
-        </LanguageProvider>
-      </ThemeProvider>
-    </QueryClientProvider>
+    <>
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-stone focus:px-4 focus:py-2 focus:font-bold">Skip to the page</a>
+      <Header />
+      <main id="main" tabIndex={-1} className="min-h-[70vh] focus:outline-none">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/quiz" element={<Quiz />} />
+          <Route path="/careers" element={<Careers />} />
+          <Route path="/careers/:slug" element={<CareerPage />} />
+          <Route path="/parents" element={<Parents />} />
+          <Route path="/ask" element={<Ask />} />
+          <Route path="/chat" element={<Chat />} />
+          <Route path="/plan" element={<MyPlan />} />
+          {/* Addresses from the first version */}
+          <Route path="/library" element={<Navigate to="/careers" replace />} />
+          <Route path="/parent" element={<Navigate to="/parents" replace />} />
+          <Route path="/mentors/*" element={<Navigate to="/ask" replace />} />
+          {["/login", "/signup", "/profile"].map((p) => <Route key={p} path={p} element={<Navigate to="/plan" replace />} />)}
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
+      <Footer />
+    </>
   );
 }
-
-export default App;
