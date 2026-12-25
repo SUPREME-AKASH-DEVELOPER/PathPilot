@@ -1,73 +1,48 @@
-# Welcome to your Lovable project
+# PathPilot
 
-## Project info
+Career guidance for students in India. Pick where you are now (after 10th, 12th or a degree) and see which careers are open, which exams they need and how many years they take.
 
-**URL**: https://lovable.dev/projects/f9952c3b-3277-45f4-8c18-bb3ff9ac4156
+**Live:** https://path-piolettt.vercel.app
 
-## How can I edit this code?
+![PathPilot home page: a highway with three road signs reading After 10th, After 12th and After a degree](public/og.jpg)
 
-There are several ways of editing your application.
+## What it does
 
-**Use Lovable**
+- **Quiz:** ten questions about everyday things, such as what you do when the Wi-Fi dies. It suggests six careers and says which answers led to each one. The same answers always give the same result.
+- **114 careers:** each has its own page with the road from Class 11 to the first job, the exams, places to study and who hires.
+- **For parents:** short guides in English and Hindi.
+- **Ask a person:** eight questions for someone who does the job, and a first message to send them.
+- **Ask the AI:** a chat for follow-up questions.
+- **My plan:** saved careers side by side, the quiz result and notes. It stays in the browser, so there is no account, and it prints.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/f9952c3b-3277-45f4-8c18-bb3ff9ac4156) and start prompting.
+## How matching works
 
-Changes made via Lovable will be committed automatically to this repo.
+Every quiz answer adds points to a few traits, such as fixing things or looking after people. Each career lists the traits it asks for, and [`match.ts`](src/lib/match.ts) ranks careers by how well the two line up. There is no AI in this step and no randomness, so every suggestion can be explained. The tests check that every career can be reached and that every suggestion comes with a reason.
 
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+## Run it
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+npm install
+npm run dev      # http://localhost:5173
+npm test
+npm run build    # builds, then writes real HTML for all 121 pages
 ```
 
-**Edit a file directly in GitHub**
+The chat needs `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`. Everything else works without them.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Where things live
 
-**Use GitHub Codespaces**
+| To change | Edit |
+|:--|:--|
+| Careers | `src/data/careers.ts` |
+| Exams and steps for each route | `src/data/routes.ts` |
+| Quiz questions and their points | `src/data/quiz.ts` |
+| Parent guides | `src/data/parents.ts` |
+| Page titles and descriptions | `src/lib/meta.ts` |
+| Chat function | `supabase/functions/chat` |
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## Good to know
 
-## What technologies are used for this project?
+Pay ranges are rough estimates and are labelled that way on the site. Exam rules, fees and seats change every year, so confirm them on the official website before deciding anything.
 
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/f9952c3b-3277-45f4-8c18-bb3ff9ac4156) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+Built with React, TypeScript, Vite, Tailwind CSS and Supabase.

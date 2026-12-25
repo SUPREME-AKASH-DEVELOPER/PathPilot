@@ -82,7 +82,7 @@ export default function Home() {
         </div>
         <div>
           <h2 className="text-3xl">Then talk to someone who does it</h2>
-          <p className="mt-3 text-lg text-soft">Ten minutes with a working nurse or engineer beats any website. We help you with what to ask and what to write.</p>
+          <p className="mt-3 text-lg text-soft">Ten minutes with a working doctor or engineer beats any website. We help you with what to ask and what to write.</p>
           <Link to="/ask" className="link mt-4 inline-block py-1">Get your questions</Link>
         </div>
       </section>

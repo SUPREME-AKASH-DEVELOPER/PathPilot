@@ -1,0 +1,18 @@
+# PathPilot
+
+> Free career guidance for students in India. 114 careers, each with the subjects, entrance exams, steps and years it takes. No sign-up.
+
+## Pages
+
+- [Career quiz](https://path-piolettt.vercel.app/quiz): ten everyday questions, then six careers that fit and why
+- [All careers](https://path-piolettt.vercel.app/careers): search by job, exam, college, field or 12th subjects
+- [For parents](https://path-piolettt.vercel.app/parents): guides in English and Hindi
+- [Questions to ask someone in the job](https://path-piolettt.vercel.app/ask)
+- [Ask the AI](https://path-piolettt.vercel.app/chat)
+
+## Good to know
+
+- Each career has its own page, for example https://path-piolettt.vercel.app/careers/cardiologist
+- Pay ranges are rough estimates, not survey data
+- Exam rules, fees and seats change every year; confirm on the official site
+- Built by [Akash Lakhwan](https://akash-portfolio-ashy.vercel.app/)

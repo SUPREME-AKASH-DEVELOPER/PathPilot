@@ -17,7 +17,7 @@ export function PageHead({ title, children }: { title: string; children?: ReactN
 export function SaveButton({ career, wide }: { career: Career; wide?: boolean }) {
   const on = usePlan().saved.includes(career.id);
   return (
-    <button aria-pressed={on} aria-label={`${on ? "Remove" : "Save"} ${career.title}`} onClick={() => toggleSaved(career.id)}
+    <button aria-pressed={on} aria-label={wide ? undefined : `Save ${career.title}`} onClick={() => toggleSaved(career.id)}
       className={wide ? (on ? "btn-stone" : "btn-line") : `grid h-11 w-11 shrink-0 place-items-center rounded-lg transition-colors ${on ? "bg-stone" : "hover:bg-mist"}`}>
       <Bookmark aria-hidden="true" className="h-5 w-5" fill={on ? "currentColor" : "none"} />
       {wide && <span>{on ? "Saved" : "Save to my plan"}</span>}

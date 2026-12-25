@@ -21,11 +21,11 @@ export default function Road({ drive }: { drive: number }) {
       g.clearRect(0, 0, w, h);
       // Hills
       g.fillStyle = "#A9CDBE"; g.beginPath(); g.moveTo(0, hz + 2);
-      for (let x = 0; x <= w; x += 12) g.lineTo(x, hz - 18 - Math.sin(x / 170 + 1) * 16 - Math.sin(x / 71) * 7);
-      g.lineTo(w, hz + 2); g.fill();
+      for (let x = 0; x <= w + 12; x += 12) g.lineTo(x, hz - 18 - Math.sin(x / 170 + 1) * 16 - Math.sin(x / 71) * 7);
+      g.lineTo(w + 12, hz + 2); g.fill();
       g.fillStyle = "#8DBCA6"; g.beginPath(); g.moveTo(0, hz + 2);
-      for (let x = 0; x <= w; x += 12) g.lineTo(x, hz - 7 - Math.sin(x / 120 + 4) * 7);
-      g.lineTo(w, hz + 2); g.fill();
+      for (let x = 0; x <= w + 12; x += 12) g.lineTo(x, hz - 7 - Math.sin(x / 120 + 4) * 7);
+      g.lineTo(w + 12, hz + 2); g.fill();
       // Fields
       const field = g.createLinearGradient(0, hz, 0, h); field.addColorStop(0, "#7DB596"); field.addColorStop(1, "#4F9A72");
       g.fillStyle = field; g.fillRect(0, hz, w, h - hz);
