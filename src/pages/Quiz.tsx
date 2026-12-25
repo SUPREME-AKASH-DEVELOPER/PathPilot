@@ -15,7 +15,7 @@ export default function Quiz() {
 /** A milestone that counts down what is left. */
 function Milestone({ left }: { left: number }) {
   return (
-    <div className="mx-auto w-[6.5rem] overflow-hidden rounded-t-[3.25rem] border-2 border-ink bg-white text-center" role="img" aria-label={`${left} ${left === 1 ? "question" : "questions"} to go`}>
+    <div className="mx-auto w-[6.5rem] overflow-hidden rounded-t-[3.25rem] border-2 border-ink paper p-beige on-paper text-center" role="img" aria-label={`${left} ${left === 1 ? "question" : "questions"} to go`}>
       <div className="grid h-11 place-items-end justify-center bg-stone pb-0.5 text-sm font-bold">To go</div>
       <div className="pb-2 pt-3 text-[2.6rem] font-extrabold leading-none tabular-nums">{left}</div>
     </div>
@@ -69,8 +69,8 @@ function Ask() {
         <ul className="mt-6 space-y-3">
           {options.map((text, i) => (
             <li key={text}>
-              <button aria-pressed={chosen === i} onClick={() => choose(i)} className={`flex min-h-[3.75rem] w-full items-center gap-4 rounded-xl px-5 py-3 text-left text-lg font-semibold ring-inset transition-colors ${chosen === i ? "bg-sign text-white" : "bg-white ring-1 ring-rule hover:ring-2 hover:ring-sign"}`}>
-                <kbd className={`hidden h-7 w-7 shrink-0 place-items-center rounded-md pt-0.5 font-sans text-sm font-bold md:grid ${chosen === i ? "bg-white text-sign" : "bg-mist text-soft"}`}>{i + 1}</kbd>{text}
+              <button aria-pressed={chosen === i} onClick={() => choose(i)} className={`flex min-h-[3.75rem] w-full items-center gap-4 rounded-xl px-5 py-3 text-left text-lg font-semibold ring-inset transition-colors ${chosen === i ? "bg-sign text-white" : "paper p-beige on-paper ring-1 ring-rule hover:ring-2 hover:ring-sign"}`}>
+                <kbd className={`hidden h-7 w-7 shrink-0 place-items-center rounded-md pt-0.5 font-sans text-sm font-bold md:grid ${chosen === i ? "paper p-beige on-paper text-sign" : "bg-mist text-soft"}`}>{i + 1}</kbd>{text}
               </button>
             </li>
           ))}
@@ -103,7 +103,7 @@ function Result() {
           <ol className="rounded-xl ring-1 ring-rule">
             {found.map((m) => (
               <CareerRow key={m.career.id} career={m.career} note={`Because of ${m.because.join(" and ")}.`}>
-                <p className={`mt-1 font-semibold ${m.open ? "text-sign" : "text-[#8a4b00]"}`}>{m.open ? `Open with ${study}` : `Needs ${NEED_TEXT[m.career.need]}`}</p>
+                <p className={`mt-1 font-semibold ${m.open ? "text-sign" : "text-[#f0bfcf]"}`}>{m.open ? `Open with ${study}` : `Needs ${NEED_TEXT[m.career.need]}`}</p>
               </CareerRow>
             ))}
           </ol>
@@ -115,7 +115,7 @@ function Result() {
             {top.map(({ t, v }) => (
               <div key={t}>
                 <dt className="font-bold">{TRAITS[t].name}<span className="font-normal text-soft">: {TRAITS[t].like}</span></dt>
-                <dd className="mt-1 h-3 rounded-full bg-[#d9e4df]"><span className="sr-only">{Math.round(v * 100)}% of the points on offer</span><span aria-hidden="true" className="block h-full rounded-full bg-sign" style={{ width: `${Math.max(2, (v / max) * 100)}%` }} /></dd>
+                <dd className="mt-1 h-3 rounded-full bg-[#3d3843]"><span className="sr-only">{Math.round(v * 100)}% of the points on offer</span><span aria-hidden="true" className="block h-full rounded-full bg-sign" style={{ width: `${Math.max(2, (v / max) * 100)}%` }} /></dd>
               </div>
             ))}
           </dl>

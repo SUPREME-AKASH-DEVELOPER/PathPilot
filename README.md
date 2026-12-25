@@ -4,7 +4,7 @@ Career guidance for students in India. Pick where you are now (after 10th, 12th 
 
 **Live:** https://path-piolettt.vercel.app
 
-![PathPilot home page: a highway with three road signs reading After 10th, After 12th and After a degree](public/og.jpg)
+![PathPilot home page: a night highway cut from paper, with three purple road signs reading After 10th, After 12th and After a degree](public/og.jpg)
 
 ## What it does
 

@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import Gantry from "@/components/Gantry";
@@ -22,7 +23,7 @@ export default function Home() {
           <p className="mt-3 text-lg text-soft">Your answers are compared with what {CAREERS.length} careers ask of people. The same answers always give the same result, and each match tells you which answers led to it.</p>
           <Link to="/quiz" className="btn-go mt-7">Take the quiz<ArrowRight aria-hidden="true" className="h-5 w-5" /></Link>
         </div>
-        <figure className="rounded-2xl bg-white p-6 ring-1 ring-rule sm:p-8">
+        <figure className="rounded-2xl paper p-beige on-paper p-6 ring-1 ring-rule sm:p-8">
           <figcaption className="font-semibold text-soft">One student’s answers</figcaption>
           <ul className="mt-3 flex flex-wrap gap-2">
             {[0, 1, 4].map((i) => <li key={i} className="rounded-lg bg-mist px-3 pb-1 pt-1.5 font-semibold">{QUESTIONS[i].options[SAMPLE[i]].text}</li>)}
@@ -46,11 +47,11 @@ export default function Home() {
         <div className="mt-10 space-y-10">
           {[SHORT, LONG].map((c) => (
             <div key={c.id}>
-              <h3 className="text-2xl"><Link className="hover:text-sign" to={`/careers/${c.slug}`}>{c.title}</Link></h3>
-              <ol className="mt-4 flex flex-col gap-2 md:flex-row md:gap-0">
+              <h3 className="text-2xl"><Link className="inline-flex min-h-11 items-center hover:text-sign" to={`/careers/${c.slug}`}>{c.title}</Link></h3>
+              <ol className="mapfold on-paper lift mt-6 flex flex-col md:flex-row">
                 {ROUTES[c.route].steps.map((s, i, all) => (
-                  <li key={i} className="relative flex items-center gap-3 md:block md:flex-1 md:pr-3">
-                    <span aria-hidden="true" className="relative hidden h-9 items-center bg-tar md:-mr-3 md:flex"><span className="h-[3px] w-full bg-[repeating-linear-gradient(90deg,#fff_0_16px,transparent_16px_32px)]" />{i === all.length - 1 && <span className="absolute right-0 h-full w-2 bg-stone" />}</span>
+                  <li key={i} style={{ "--k": i % 2 ? -1 : 1 } as CSSProperties} className={`paper relative flex items-center gap-3 md:block md:flex-1 ${i % 2 ? "p-tan" : "p-beige"}`}>
+                    <span aria-hidden="true" className="relative hidden h-9 items-center bg-tar md:-mx-5 md:flex"><span className="h-[3px] w-full bg-[repeating-linear-gradient(90deg,#fff_0_16px,transparent_16px_32px)]" />{i === all.length - 1 && <span className="absolute right-0 h-full w-2 bg-stone" />}</span>
                     <span aria-hidden="true" className="h-3 w-3 shrink-0 rounded-full bg-sign md:hidden" />
                     <span className="font-semibold leading-snug md:mt-3 md:block">{s.title}</span>
                   </li>
@@ -78,12 +79,12 @@ export default function Home() {
         <div>
           <h2 className="text-3xl">Parents get their own page</h2>
           <p className="mt-3 text-lg text-soft">Short guides on streams, new kinds of jobs and exam pressure, in English and <span lang="hi">हिन्दी</span>.</p>
-          <Link to="/parents" className="link mt-4 inline-block py-1">Read the guides</Link>
+          <Link to="/parents" className="link mt-2 inline-flex min-h-11 items-center">Read the guides</Link>
         </div>
         <div>
           <h2 className="text-3xl">Then talk to someone who does it</h2>
           <p className="mt-3 text-lg text-soft">Ten minutes with a working doctor or engineer beats any website. We help you with what to ask and what to write.</p>
-          <Link to="/ask" className="link mt-4 inline-block py-1">Get your questions</Link>
+          <Link to="/ask" className="link mt-2 inline-flex min-h-11 items-center">Get your questions</Link>
         </div>
       </section>
     </>

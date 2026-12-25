@@ -21,14 +21,14 @@ export default function MyPlan() {
         <section aria-labelledby="saved">
           <h2 id="saved" className="text-3xl">{saved.length > 1 ? "Side by side" : "Saved careers"}</h2>
           {saved.length ? (
-            <div className="mt-5 overflow-x-auto rounded-xl bg-white ring-1 ring-rule" tabIndex={0} role="region" aria-label="Saved careers, side by side">
+            <div className="mt-5 overflow-x-auto rounded-xl paper p-beige on-paper ring-1 ring-rule" tabIndex={0} role="region" aria-label="Saved careers, side by side">
               <table className="w-full text-left align-top">
-                <thead><tr><td className="sticky left-0 z-10 min-w-[7.5rem] bg-white p-4" />{saved.map((c) => (
+                <thead><tr><td className="sticky left-0 z-10 min-w-[7.5rem] paper p-beige on-paper p-4" />{saved.map((c) => (
                   <th key={c.id} scope="col" className="min-w-[14rem] p-4 align-top"><span className="flex items-start justify-between gap-2"><Link to={`/careers/${c.slug}`} className="text-xl font-extrabold leading-tight hover:text-sign">{c.title}</Link><button onClick={() => toggleSaved(c.id)} aria-label={`Remove ${c.title}`} className="no-print -mr-2 -mt-2 grid h-10 w-10 shrink-0 place-items-center rounded-lg hover:bg-mist"><X aria-hidden="true" className="h-5 w-5" /></button></span></th>
                 ))}</tr></thead>
                 <tbody>
                   {([["Subjects", (c) => NEED_TEXT[c.need]], ["Exams", (c) => c.exams.join(", ")], ["The road", (c) => ROUTES[c.route].steps.map((s) => s.title).join(" → ")], ["Suits", (c) => c.traits.map((t) => TRAITS[t].name).join(", ")], ["Pay, roughly", (c) => c.pay]] as [string, (c: (typeof CAREERS)[number]) => string][]).map(([name, get]) => (
-                    <tr key={name} className="border-t border-rule"><th scope="row" className="sticky left-0 z-10 bg-white p-4 align-top font-bold">{name}</th>{saved.map((c) => <td key={c.id} className="p-4 align-top text-soft">{get(c)}</td>)}</tr>
+                    <tr key={name} className="border-t border-rule"><th scope="row" className="sticky left-0 z-10 paper p-beige on-paper p-4 align-top font-bold">{name}</th>{saved.map((c) => <td key={c.id} className="p-4 align-top text-soft">{get(c)}</td>)}</tr>
                   ))}
                 </tbody>
               </table>

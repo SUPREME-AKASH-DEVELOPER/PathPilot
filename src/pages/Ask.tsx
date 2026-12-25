@@ -63,12 +63,12 @@ export default function Ask() {
               <label className="font-bold">Your name<input className="field mt-1.5 font-normal" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} /></label>
               <label className="font-bold">Class and school<input className="field mt-1.5 font-normal" value={cls} onChange={(e) => setCls(e.target.value)} placeholder="Class 11, City School" /></label>
             </div>
-            <p className="mt-4 rounded-xl bg-white p-5 ring-1 ring-rule">{message}</p>
+            <p className="mt-4 rounded-xl paper p-beige on-paper p-5 ring-1 ring-rule">{message}</p>
             <CopyButton what="message" text={message}>Copy the message</CopyButton>
             <p className="mt-3 text-soft">What you type stays on this page.</p>
           </section>
         </div>
-        <p role="status" className={copied === "failed" ? "mt-4 font-semibold text-[#9b1c1c]" : "sr-only"}>{copied === "failed" ? "Your browser blocked copying. Select the text and copy it yourself." : copied && "Copied"}</p>
+        <p role="status" className={copied === "failed" ? "mt-4 font-semibold text-[#f4b9cb]" : "sr-only"}>{copied === "failed" ? "Your browser blocked copying. Select the text and copy it yourself." : copied && "Copied"}</p>
         <section aria-labelledby="find" className="mt-20 max-w-3xl">
           <h2 id="find" className="text-3xl">Where to find them</h2>
           <ul className="mt-5 space-y-4 text-lg text-soft">

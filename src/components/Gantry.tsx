@@ -41,7 +41,9 @@ export default function Gantry() {
   const prompt = !stage ? "Where are you now? Pick a sign." : !subject ? st!.ask : `${open.length} careers are open from here.`;
 
   return (
-    <section aria-label="Find your road" className="relative isolate flex min-h-[max(40rem,calc(100svh-4rem))] flex-col overflow-hidden bg-gradient-to-b from-sky to-[#eaf3f3] pb-[13rem] sm:min-h-[max(41rem,min(56rem,calc(100svh-4rem)))] sm:pb-[15rem]">
+    <section aria-label="Find your road" className="relative isolate flex min-h-[max(40rem,calc(100svh-4rem))] flex-col overflow-hidden nightsky pb-[13rem] sm:min-h-[max(41rem,min(56rem,calc(100svh-4rem)))] sm:pb-[15rem]">
+      <img src="/paper/moon.webp" width={400} height={400} alt="" className="moon" />
+      <img src="/paper/cloud0.webp" width={1800} height={552} alt="" className="cloud top-[14%]" />
       <Road drive={drive} />
       <div className="wrap relative pt-9 text-center sm:pt-12">
         <h1 className="mx-auto max-w-[16ch] text-[clamp(2.3rem,6.2vw,4.4rem)]">See every road before you pick one</h1>
@@ -50,13 +52,13 @@ export default function Gantry() {
 
       <div className="wrap relative mt-7 sm:mt-9">
         {/* The steel frame the boards hang from */}
-        <div aria-hidden="true" className="absolute -top-2 bottom-[-9rem] left-1/2 w-[calc(100%-4.5rem)] max-w-[66rem] -translate-x-1/2 border-x-[9px] border-t-[9px] border-[#93a39d] sm:w-[calc(100%-2rem)]" />
+        <div aria-hidden="true" className="absolute -top-2 bottom-[-9rem] left-1/2 w-[calc(100%-4.5rem)] max-w-[66rem] -translate-x-1/2 border-x-[9px] border-t-[9px] border-[#57515e] sm:w-[calc(100%-2rem)]" />
         <div key={`${stage}-${subject}`} className={`relative mx-auto max-w-[60rem] ${leaving ? "pass" : drive ? "arrive" : ""}`}>
           {!subject ? (
             <ul className={`grid gap-3 sm:gap-4 ${boards.length === 3 ? "sm:grid-cols-3" : "grid-cols-2 lg:grid-cols-4"}`}>
               {boards.map((b, i) => (
                 <li key={b.id}>
-                  <button onClick={() => pick(b.id)} disabled={leaving} className={`board group flex h-full w-full items-center justify-between gap-3 p-5 text-left transition-colors hover:bg-leaf sm:min-h-[11.5rem] sm:flex-col sm:items-start sm:p-6 ${boards.length === 4 ? "min-h-[8.5rem] flex-col !items-start" : ""}`}>
+                  <button onClick={() => pick(b.id)} disabled={leaving} className={`board group flex h-full w-full items-center justify-between gap-3 p-5 text-left transition-colors sm:min-h-[11.5rem] sm:flex-col sm:items-start sm:p-6 ${boards.length === 4 ? "min-h-[8.5rem] flex-col !items-start" : ""}`}>
                     <span className="block">
                       <span className="block text-[clamp(1.25rem,2.2vw,1.65rem)] font-extrabold leading-tight">{b.name}</span>
                       <span lang="hi" className="mt-0.5 block text-lg font-medium leading-snug">{b.hi}</span>
@@ -88,7 +90,7 @@ export default function Gantry() {
       </div>
       {stage && (
         <div className="relative mt-4 text-center">
-          <button onClick={() => go(() => { setStage(null); setSubject(null); })} className="btn min-h-[2.5rem] bg-white px-4 shadow-md hover:bg-stone"><RotateCcw aria-hidden="true" className="h-4 w-4" />Back to the start</button>
+          <button onClick={() => go(() => { setStage(null); setSubject(null); })} className="btn min-h-[2.75rem] bg-[#f7eedf] px-4 text-night shadow-md hover:bg-stone"><RotateCcw aria-hidden="true" className="h-4 w-4" />Back to the start</button>
         </div>
       )}
     </section>

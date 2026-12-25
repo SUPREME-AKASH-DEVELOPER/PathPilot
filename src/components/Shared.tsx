@@ -18,7 +18,7 @@ export function SaveButton({ career, wide }: { career: Career; wide?: boolean })
   const on = usePlan().saved.includes(career.id);
   return (
     <button aria-pressed={on} aria-label={wide ? undefined : `Save ${career.title}`} onClick={() => toggleSaved(career.id)}
-      className={wide ? (on ? "btn-stone" : "btn-line") : `grid h-11 w-11 shrink-0 place-items-center rounded-lg transition-colors ${on ? "bg-stone" : "hover:bg-mist"}`}>
+      className={wide ? (on ? "btn-stone" : "btn-line") : `grid h-11 w-11 shrink-0 place-items-center rounded-lg transition-colors ${on ? "bg-stone text-night" : "hover:bg-mist"}`}>
       <Bookmark aria-hidden="true" className="h-5 w-5" fill={on ? "currentColor" : "none"} />
       {wide && <span>{on ? "Saved" : "Save to my plan"}</span>}
     </button>
@@ -27,7 +27,7 @@ export function SaveButton({ career, wide }: { career: Career; wide?: boolean })
 
 export function CareerRow({ career, note, children }: { career: Career; note?: string; children?: ReactNode }) {
   return (
-    <li className="group relative flex items-start gap-3 border-b border-rule bg-white py-4 pl-5 pr-3 transition-colors first:rounded-t-xl last:rounded-b-xl last:border-0 focus-within:bg-[#f7faf9] hover:bg-[#f7faf9]">
+    <li className="group relative flex items-start gap-3 border-b border-rule paper p-beige on-paper py-4 pl-5 pr-3 transition-colors first:rounded-t-xl last:rounded-b-xl last:border-0 hover:brightness-[1.03]">
       <div className="min-w-0 flex-1">
         <h3 className="text-xl font-bold"><Link to={`/careers/${career.slug}`} className="after:absolute after:inset-0 group-hover:text-sign">{career.title}</Link></h3>
         <p className="mt-1 text-soft">{note ?? NEED_TEXT[career.need]}</p>

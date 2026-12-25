@@ -47,13 +47,13 @@ export default function Careers() {
                 <h2 className="mb-3 text-2xl">{g.name}</h2>
                 <ul className="grid gap-px overflow-hidden rounded-xl bg-rule ring-1 ring-rule md:grid-cols-2 [&>li]:!rounded-none [&>li]:!border-0">
                   {g.items.map((c) => <CareerRow key={c.id} career={c} />)}
-                  {g.items.length % 2 === 1 && <li aria-hidden="true" className="hidden bg-white md:block" />}
+                  {g.items.length % 2 === 1 && <li aria-hidden="true" className="hidden paper p-beige on-paper md:block" />}
                 </ul>
               </section>
             ))}
           </div>
         ) : (
-          <div className="mt-3 rounded-xl bg-white p-8 ring-1 ring-rule">
+          <div className="mt-3 rounded-xl paper p-beige on-paper p-8 ring-1 ring-rule">
             <p className="text-xl font-bold">Nothing matches all of that.</p>
             <p className="mt-1 text-soft">Try a shorter search, or take off a filter.</p>
             <button className="btn-go mt-4" onClick={() => setParams({}, { replace: true })}>Clear everything</button>

@@ -20,32 +20,34 @@ export default function Road({ drive }: { drive: number }) {
       const at = (x: number, z: number) => [cx + (x * f) / z, hz + f / z] as const;
       g.clearRect(0, 0, w, h);
       // Hills
-      g.fillStyle = "#A9CDBE"; g.beginPath(); g.moveTo(0, hz + 2);
+      g.fillStyle = "#4a1f8f"; g.beginPath(); g.moveTo(0, hz + 2);
       for (let x = 0; x <= w + 12; x += 12) g.lineTo(x, hz - 18 - Math.sin(x / 170 + 1) * 16 - Math.sin(x / 71) * 7);
       g.lineTo(w + 12, hz + 2); g.fill();
-      g.fillStyle = "#8DBCA6"; g.beginPath(); g.moveTo(0, hz + 2);
+      g.fillStyle = "#3a1674"; g.beginPath(); g.moveTo(0, hz + 2);
       for (let x = 0; x <= w + 12; x += 12) g.lineTo(x, hz - 7 - Math.sin(x / 120 + 4) * 7);
       g.lineTo(w + 12, hz + 2); g.fill();
       // Fields
-      const field = g.createLinearGradient(0, hz, 0, h); field.addColorStop(0, "#7DB596"); field.addColorStop(1, "#4F9A72");
+      const field = g.createLinearGradient(0, hz, 0, h); field.addColorStop(0, "#2f1360"); field.addColorStop(1, "#1a0c33");
       g.fillStyle = field; g.fillRect(0, hz, w, h - hz);
       const quad = (x1: number, x2: number, z1: number, z2: number, c: string) => { const [a, y1] = at(x1, z1), [b] = at(x2, z1), [d] = at(x2, z2), [e, y2] = at(x1, z2); g.fillStyle = c; g.beginPath(); g.moveTo(a, y1); g.lineTo(b, y1); g.lineTo(d, y2); g.lineTo(e, y2); g.fill(); };
-      quad(-lane - 0.16, lane + 0.16, 0.6, FAR * 3, "#CDBE9B");
-      quad(-lane, lane, 0.6, FAR * 3, "#2B3135");
-      for (const s of [-1, 1]) quad(s * lane * 0.93, s * lane * 0.89, 0.6, FAR, "#FFFFFF");
-      for (let i = 0; i < 30; i++) { const z = 0.6 + i * 2.2 - (t % 2.2); if (z + 1 > 0.6) quad(-0.028, 0.028, Math.max(0.6, z), Math.max(0.62, z + 1), "#FFFFFF"); }
+      quad(-lane - 0.16, lane + 0.16, 0.6, FAR * 3, "#c9b28a");
+      quad(-lane, lane, 0.6, FAR * 3, "#141217");
+      for (const s of [-1, 1]) quad(s * lane * 0.93, s * lane * 0.89, 0.6, FAR, "#f7ecdc");
+      for (let i = 0; i < 30; i++) { const z = 0.6 + i * 2.2 - (t % 2.2); if (z + 1 > 0.6) quad(-0.028, 0.028, Math.max(0.6, z), Math.max(0.62, z + 1), "#f7ecdc"); }
       for (const o of [...things].sort((a, b) => b.z - a.z)) {
         const [x, y] = at(o.side * (lane + o.off * 0.42), o.z), k = f / o.z;
         if (o.z < 1.1 || x < -k || x > w + k) continue;
         if (o.kind === "stone") {
           const a = k * 0.13, b = k * 0.24;
-          g.fillStyle = "#FBFCFA"; g.fillRect(x - a, y - b, a * 2, b);
-          g.fillStyle = "#F2B705"; g.beginPath(); g.arc(x, y - b, a, Math.PI, 0); g.fill();
-          g.fillStyle = "#12211B"; g.fillRect(x - a * 0.5, y - b * 0.7, a, Math.max(1, b * 0.1)); g.fillRect(x - a * 0.35, y - b * 0.45, a * 0.7, Math.max(1, b * 0.1));
+          g.fillStyle = "#f3e7d3"; g.fillRect(x - a, y - b, a * 2, b);
+          g.fillStyle = "#e79fb6"; g.beginPath(); g.arc(x, y - b, a, Math.PI, 0); g.fill();
+          g.fillStyle = "#1d1420"; g.fillRect(x - a * 0.5, y - b * 0.7, a, Math.max(1, b * 0.1)); g.fillRect(x - a * 0.35, y - b * 0.45, a * 0.7, Math.max(1, b * 0.1));
         } else {
           const r = k * 0.2 * o.h;
-          g.fillStyle = "#5B4A3A"; g.fillRect(x - r * 0.1, y - r * 1.5, r * 0.2, r * 1.5);
-          g.fillStyle = ["#2F7D57", "#3B8C63", "#276C4B"][o.tone]; g.beginPath(); g.ellipse(x, y - r * 2, r, r * 1.15, 0, 0, 7); g.fill();
+          g.fillStyle = "#0f0a18"; g.fillRect(x - r * 0.1, y - r * 1.5, r * 0.2, r * 1.5);
+          g.fillStyle = ["#6a2fbd", "#c4718f", "#8447d6"][o.tone]; g.beginPath(); g.ellipse(x, y - r * 2, r, r * 1.15, 0, 0, 7); g.fill();
+          // The pale edge left by the scissors
+          g.strokeStyle = "rgb(247 236 220 / .55)"; g.lineWidth = Math.max(0.6, r * 0.05); g.stroke();
           g.fillStyle = "rgb(255 255 255 / .1)"; g.beginPath(); g.ellipse(x - r * 0.25, y - r * 2.35, r * 0.5, r * 0.55, 0, 0, 7); g.fill();
         }
       }

@@ -4,7 +4,8 @@ export default {
   content: ["./index.html", "./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
-      colors: { sign: "#00573D", leaf: "#007A55", tar: "#2B3135", mist: "#EFF4F2", sky: "#CFE4EC", ink: "#12211B", soft: "#475850", rule: "#C6D3CD", stone: "#F2B705" },
+      colors: { sign: "#5a209f", leaf: "#7233c4", tar: "#1d1b21", mist: "var(--mist)", ink: "var(--ink)", soft: "var(--soft)", rule: "var(--rule)", stone: "#f0bfcf", night: "#1d1420" },
+      textColor: { sign: "var(--link)" },
       fontFamily: { sans: ["Overpass Variable", "Mukta", "system-ui", "sans-serif"], hindi: ["Mukta", "Overpass Variable", "sans-serif"] },
       maxWidth: { page: "72rem" },
     },

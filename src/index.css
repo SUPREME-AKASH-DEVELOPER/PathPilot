@@ -2,29 +2,74 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Night drive: a matte black table, purple sign boards, and everything you read printed on beige map paper. */
+:root { --ink: #f7f2ec; --soft: #bab2bc; --rule: #3d3843; --mist: #2a2730; --link: #f0bfcf; }
+.on-paper { --ink: #1d1420; --soft: #51464f; --rule: #c7b592; --mist: #e0d1b6; --link: #5a209f; color: var(--ink); }
+
 @layer base {
-  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-  body { @apply bg-mist font-sans text-ink antialiased; font-size: 1.0625rem; line-height: 1.6; }
+  html { background: #1e1c22; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { @apply font-sans text-ink antialiased; font-size: 1.0625rem; line-height: 1.6; }
   h1, h2, h3 { @apply font-extrabold; line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
   p, li { text-wrap: pretty; }
-  :focus-visible { outline: 3px solid #12211b; outline-offset: 3px; border-radius: 4px; box-shadow: 0 0 0 3px #f2b705; }
+  :focus-visible { outline: 3px solid #f0bfcf; outline-offset: 3px; border-radius: 4px; box-shadow: 0 0 0 3px #1d1420; }
   [lang="hi"] { @apply font-hindi; letter-spacing: 0; line-height: 1.5; }
   button { -webkit-tap-highlight-color: transparent; }
 }
 
 @layer components {
   .wrap { @apply mx-auto w-full max-w-page px-5 sm:px-8; }
-  /* A real sign board: green face, white line set in from the edge. */
-  .board { @apply relative rounded-xl bg-sign text-white; box-shadow: inset 0 0 0 4px #00573d, inset 0 0 0 6px rgb(255 255 255 / 0.92), 0 10px 24px -12px rgb(18 33 27 / 0.55); }
+  /* A sign board cut from paper: purple face, cream line set in from the edge. */
+  .board { @apply relative rounded-xl text-white; --a: #8f45e2; --b: #55209a; background: url("/paper/crumple.webp") 30% 40% / 44rem auto, linear-gradient(155deg, var(--a), var(--b) 75%); background-blend-mode: soft-light; box-shadow: inset 0 0 0 4px #4a1a86, inset 0 0 0 6px rgb(247 236 220 / 0.92), 0 2px 2px rgb(8 5 14 / 0.4), 0 16px 26px -8px rgb(8 5 14 / 0.65); }
+  .board:is(button):hover { --a: #a660f2; --b: #6a2fb6; }
   .btn { @apply inline-flex min-h-[2.875rem] items-center justify-center gap-2 rounded-lg px-5 pt-0.5 font-bold transition-[background-color,transform,color] duration-150 active:translate-y-px; }
   .btn-go { @apply btn bg-sign text-white hover:bg-leaf; }
-  .btn-stone { @apply btn bg-stone text-ink hover:bg-[#ffc91f]; }
-  .btn-line { @apply btn bg-white text-ink ring-1 ring-inset ring-rule hover:ring-ink; }
-  .chip { @apply inline-flex min-h-[2.375rem] items-center gap-1.5 rounded-full bg-white px-3.5 pt-0.5 text-[0.95rem] font-semibold ring-1 ring-inset ring-rule transition-colors hover:ring-ink; }
-  .chip[aria-pressed="true"] { @apply bg-ink text-white ring-ink; }
-  .field { @apply w-full rounded-lg bg-white px-4 py-3 text-ink ring-1 ring-inset ring-[#7d8f86] placeholder:text-[#5f7068] focus:outline-none focus:ring-2 focus:ring-sign; }
-  .link { @apply font-bold text-sign underline decoration-2 underline-offset-4 hover:text-leaf; }
+  .btn-stone { @apply btn bg-stone text-night hover:bg-white; }
+  .btn-line { @apply btn text-ink ring-1 ring-inset ring-rule hover:ring-ink; }
+  .chip { @apply inline-flex min-h-[2.75rem] items-center gap-1.5 rounded-full bg-mist px-3.5 pt-0.5 text-[0.95rem] font-semibold ring-1 ring-inset ring-rule transition-colors hover:ring-ink; }
+  .chip[aria-pressed="true"] { @apply bg-stone text-night ring-stone; }
+  .field { @apply w-full rounded-lg bg-[#f7eedf] px-4 py-3 text-night ring-1 ring-inset ring-[#8b7d6a] placeholder:text-[#6b5f55] focus:outline-none focus:ring-[3px] focus:ring-[#9a5cf5]; }
+  .link { @apply font-bold text-sign underline decoration-2 underline-offset-4 hover:decoration-4; }
 }
+
+/* Paper: one crumpled texture blended into any colour. */
+.paper {
+  background-color: var(--b);
+  background-image: url("/paper/crumple.webp"), linear-gradient(155deg, var(--a), var(--b) 75%);
+  background-position: 30% 40%, 0 0;
+  background-size: max(100%, 60rem) auto, 100% 100%;
+  background-blend-mode: soft-light;
+}
+.p-table { --a: #302d35; --b: #1e1c22; }
+.p-black { --a: #4d4854; --b: #35313b; }
+.p-grey { --a: #6a6570; --b: #4b4751; }
+.p-beige { --a: #f1e7d6; --b: #dfd0b7; }
+.p-tan { --a: #d3bd99; --b: #b99f78; }
+.p-pink { --a: #f4cbd8; --b: #df9fb5; }
+.p-rose { --a: #c9517f; --b: #96305a; }
+.p-purple { --a: #8f45e2; --b: #5a209f; }
+.p-plum { --a: #5b2a86; --b: #34124f; }
+.lift { filter: drop-shadow(0 2px 2px rgb(8 5 14 / 0.4)) drop-shadow(0 12px 14px rgb(8 5 14 / 0.4)); }
+.tape {
+  position: absolute;
+  z-index: 3;
+  width: 7.5rem;
+  height: 2.1rem;
+  opacity: 0.94;
+  clip-path: polygon(0 0, 100% 0, 97.5% 20%, 100% 40%, 97.5% 60%, 100% 80%, 97.5% 100%, 0 100%, 2.5% 80%, 0 60%, 2.5% 40%, 0 20%);
+}
+
+/* A fold-out map: panels lean one way, then the other. */
+.mapfold > li { padding: 1rem 1.1rem 1.1rem; }
+@media (min-width: 768px) {
+  .mapfold > li { transform: skewY(calc(var(--k) * 2.4deg)); padding: 1.4rem 1.2rem 1.5rem; transition: transform 0.9s cubic-bezier(0.2, 0.9, 0.3, 1); }
+  .mapfold > li::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(29 20 32 / calc(0.1 + var(--k) * 0.08)), transparent 30%, transparent 75%, rgb(255 255 255 / 0.2)); pointer-events: none; }
+  .mapfold:hover > li { transform: skewY(calc(var(--k) * 0.8deg)); }
+}
+.nightsky { background: linear-gradient(#0b0716, #2c1066 46%, #8a3f97 66%, #e0a0b6 72%); }
+.nightsky .moon { position: absolute; top: 7%; right: 7%; width: clamp(5.5rem, 11vw, 10rem); }
+@media (max-width: 767px) { .nightsky .moon { top: -1.4rem; right: -1.2rem; width: 5rem; } }
+.nightsky .cloud { position: absolute; left: -8%; width: 126%; min-width: 60rem; max-width: none; animation: float 46s ease-in-out infinite alternate; opacity: 0.9; }
+@keyframes float { from { transform: translateX(3%); } to { transform: translateX(-7%); } }
 
 @keyframes arrive { from { opacity: 0; transform: translateY(26%) scale(0.35); } to { opacity: 1; transform: none; } }
 @keyframes pass { to { opacity: 0; transform: translateY(-46%) scale(1.7); } }
@@ -39,5 +84,6 @@
 }
 @media print {
   header, footer, .no-print { display: none !important; }
-  body { background: white; }
+  html, body, .paper, .board { background: white !important; color: black !important; }
+  :root { --ink: #000; --soft: #333; --rule: #999; --link: #000; }
 }
